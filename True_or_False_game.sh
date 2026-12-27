@@ -4,7 +4,7 @@ echo "Welcome to the True or False Game!"
 
 curl -s -u username:password -o cookie.txt --cookie-jar cookie.txt http://0.0.0.0:8000/login
 
-responses=("Perfect!", "Awesome!", "You are a genius!", "Wow!", "Wonderful!")
+responses=("Perfect!" "Awesome!" "You are a genius!" "Wow!" "Wonderful!")
 
 filename="scores.txt"
 
@@ -14,7 +14,6 @@ function play() {
     echo "What is your name?"
     read name
     while true; do
-        RANDOM=4096 #$RANDOM
         item=$(curl --silent --cookie cookie.txt http://0.0.0.0:8000/game)
         question=$(echo "$item" | sed 's/.*"question": *"\{0,1\}\([^,"]*\)"\{0,1\}.*/\1/')
         answer=$(echo "$item" | sed 's/.*"answer": *"\{0,1\}\([^,"]*\)"\{0,1\}.*/\1/')
